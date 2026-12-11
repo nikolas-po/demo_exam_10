@@ -98,6 +98,8 @@ def get_all_categorues():
         return result
 
     conn.close()
+
+
 def get_all_manufactures():
     conn = db_connect()
     with conn.cursor() as cursor:
@@ -105,4 +107,63 @@ def get_all_manufactures():
         result = cursor.fetchall()
         return result
 
+    conn.close()
+
+
+def delete_product(product_id):
+    conn = db_connect()
+
+    with conn.cursor() as cursor:
+        cursor.execute(
+            """
+                DELETE FROM `product` WHERE id = %s
+                """,
+            (product_id),
+        )
+
+    conn.commit()
+    conn.close()
+
+
+def update_product(
+    product_id,
+    title,
+    id_category,
+    id_manufacturer,
+    ingredients,
+    unit,
+    price,
+    imgs,
+    count,
+):
+    conn = db_connect()
+
+    with conn.cursor() as cursor:
+        sql = """
+                UPDATE `product`
+                SET `title` = %s,
+                    `id_category` = %s,
+                    `id_manufacturer` = %s,
+                    `ingredients` = %s,
+                    `unit` = %s,
+                    `price` = %s,
+                    `imgs` = %s,
+                    `count` = %s
+                WHERE `id` = %s
+            """
+        cursor.execute(
+            sql,
+            (
+                title,
+                id_category,
+                id_manufacturer,
+                ingredients,
+                unit,
+                price,
+                imgs,
+                count,
+                product_id,
+            ),
+        )
+    conn.commit()
     conn.close()

@@ -59,6 +59,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.tovar_list.doubleClicked.connect(self.detail_load_window)
 
+        self.del_btn.clicked.connect(self.delete_product)
+
+        self.red_btn.clicked.connect(self.open_red_window)
+
     def logout(self):
         self.close()
         self.loginWindow = LoginWindow()
@@ -114,6 +118,37 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.detail_window = DetailWindow(product_data)
             self.detail_window.show()
 
+
+    def delete_product(self):
+
+        index = self.tovar_list.currentIndex()
+        if not index.isValid():
+            return
+
+        row = index.row()
+
+        id_index = self.tovar_list.model().index(row, 0)
+        product_id = self.tovar_list.model().data(id_index)
+
+        if delete_product(product_id):
+            self.load_table()
+
+
+    def open_red_window(self):
+        index = self.tovar_list.currentIndex()
+        if not index.isValid():
+            return
+
+        row = index.row()
+        id_index = self.tovar_list.model().index(row, 0)
+        product_id = self.tovar_list.model().data(id_index)
+
+        product_data = get_product_by_id(product_id)
+
+        if product_data:
+            self.red_window = RedWindow(product_data)
+            if self.red_window.exec():
+                self.load_table()
 
 class DetailWindow(QWidget, Ui_detail_window):
     def __init__(self, product_data):
@@ -194,6 +229,67 @@ class AddWindow(QDialog, Ui_add_window):
         for m_id,m_title in mans:
             self.manufacture.addItem(str(m_title),m_id)
 
+class RedWindow(QDialog,Ui_add_window):
+    def __init__(self,product_data):
+        super().__init__()
+        self.setupUi(self)
+        self.load_combobox_data()
+        (
+            self.product_id,
+            title,
+            id_category,
+            id_manufacturer,
+            ingredients,
+            unit,
+            price,
+            imgs,
+            count,
+        ) = product_data
+
+        self.setWindowTitle(f"Редактирование: {title}")
+        self.title_input.setText(str(title))
+
+        cat_index = self.category.findText(str(id_category))
+        if cat_index != -1:
+            self.category.setCurrentIndex(cat_index)
+
+        man_index = self.manufacture.findText(str(id_manufacturer))
+        if man_index != -1:
+            self.manufacture.setCurrentIndex(man_index)
+
+
+        self.ingr_input.setText(str(ingredients))
+        self.unit_input.setText(str(unit))
+        self.price_spinbox.setValue(int(price))
+        self.img_input.setText(str(imgs))
+        self.count_spinbox.setValue(int(count))
+
+        self.buttonBox.accepted.disconnect()
+        self.buttonBox.accepted.connect(self.save_red_product)
+
+
+
+    def load_combobox_data(self):
+            cats = get_all_categorues()
+            for c_id, c_title in cats:
+                self.category.addItem(str(c_title), c_id)
+
+            mans = get_all_manufactures()
+            for m_id, m_title in mans:
+                self.manufacture.addItem(str(m_title), m_id)
+
+    def save_red_product(self):
+        name = self.title_input.text().strip()
+        cat = self.category.currentData()
+        man = self.manufacture.currentData()
+        ingr = self.ingr_input.text().strip()
+        unit = self.unit_input.text().strip()
+        price = self.price_spinbox.value()
+        count = self.count_spinbox.value()
+        img = self.img_input.text().strip()
+
+        update_product(self.product_id, name, cat, man, ingr, unit, price, img, count)
+        self.accept()
 if __name__ == "__main__":
     app = QApplication(sys.argv)
 
