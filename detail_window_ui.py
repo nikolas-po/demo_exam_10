@@ -32,18 +32,17 @@ class Ui_Dialog(object):
         self.gridLayout = QGridLayout(self.layoutWidget)
         self.gridLayout.setObjectName(u"gridLayout")
         self.gridLayout.setContentsMargins(0, 0, 0, 0)
-        self.img = QLabel(self.layoutWidget)
-        self.img.setObjectName(u"img")
-        self.img.setStyleSheet(u"border:1px solid black;")
-        self.img.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        self.gridLayout.addWidget(self.img, 0, 0, 6, 1)
-
         self.price = QLabel(self.layoutWidget)
         self.price.setObjectName(u"price")
         self.price.setStyleSheet(u"font-size:16pt;")
 
         self.gridLayout.addWidget(self.price, 3, 1, 1, 1)
+
+        self.count = QLabel(self.layoutWidget)
+        self.count.setObjectName(u"count")
+        self.count.setStyleSheet(u"font-size:16pt;")
+
+        self.gridLayout.addWidget(self.count, 3, 2, 1, 1)
 
         self.manufacture = QLabel(self.layoutWidget)
         self.manufacture.setObjectName(u"manufacture")
@@ -64,18 +63,12 @@ class Ui_Dialog(object):
 
         self.gridLayout.addWidget(self.category, 1, 1, 1, 2)
 
-        self.count = QLabel(self.layoutWidget)
-        self.count.setObjectName(u"count")
-        self.count.setStyleSheet(u"font-size:16pt;")
+        self.img = QLabel(self.layoutWidget)
+        self.img.setObjectName(u"img")
+        self.img.setStyleSheet(u"border:1px solid black;")
+        self.img.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.gridLayout.addWidget(self.count, 3, 2, 1, 1)
-
-        self.ingredients = QLabel(self.layoutWidget)
-        self.ingredients.setObjectName(u"ingredients")
-        self.ingredients.setStyleSheet(u"font-size:16pt;")
-        self.ingredients.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
-
-        self.gridLayout.addWidget(self.ingredients, 5, 1, 1, 2)
+        self.gridLayout.addWidget(self.img, 0, 0, 9, 1)
 
         self.add_order_btn = QPushButton(self.layoutWidget)
         self.add_order_btn.setObjectName(u"add_order_btn")
@@ -86,7 +79,20 @@ class Ui_Dialog(object):
 "border:1px solid black;\n"
 "border-radius:5px;")
 
-        self.gridLayout.addWidget(self.add_order_btn, 6, 2, 1, 1)
+        self.gridLayout.addWidget(self.add_order_btn, 8, 2, 1, 1)
+
+        self.unit = QLabel(self.layoutWidget)
+        self.unit.setObjectName(u"unit")
+        self.unit.setStyleSheet(u"font-size:16pt;")
+
+        self.gridLayout.addWidget(self.unit, 4, 2, 1, 1)
+
+        self.ingredients = QLabel(self.layoutWidget)
+        self.ingredients.setObjectName(u"ingredients")
+        self.ingredients.setStyleSheet(u"font-size:16pt;")
+        self.ingredients.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
+
+        self.gridLayout.addWidget(self.ingredients, 5, 1, 3, 2)
 
 
         self.retranslateUi(Dialog)
@@ -96,13 +102,14 @@ class Ui_Dialog(object):
 
     def retranslateUi(self, Dialog):
         Dialog.setWindowTitle(QCoreApplication.translate("Dialog", u"detail_window", None))
-        self.img.setText(QCoreApplication.translate("Dialog", u"\u0424\u043e\u0442\u043e", None))
         self.price.setText(QCoreApplication.translate("Dialog", u"\u0426\u0435\u043d\u0430:", None))
+        self.count.setText(QCoreApplication.translate("Dialog", u"\u041a\u043e\u043b-\u0432\u043e:", None))
         self.manufacture.setText(QCoreApplication.translate("Dialog", u"\u041f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c:", None))
         self.name.setText(QCoreApplication.translate("Dialog", u"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435", None))
         self.category.setText(QCoreApplication.translate("Dialog", u"\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f:", None))
-        self.count.setText(QCoreApplication.translate("Dialog", u"\u041a\u043e\u043b-\u0432\u043e:", None))
-        self.ingredients.setText(QCoreApplication.translate("Dialog", u"\u0421\u043e\u0441\u0442\u0430\u0432:", None))
+        self.img.setText(QCoreApplication.translate("Dialog", u"\u0424\u043e\u0442\u043e", None))
         self.add_order_btn.setText(QCoreApplication.translate("Dialog", u"\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u043a\u043e\u0440\u0437\u0438\u043d\u0443", None))
+        self.unit.setText(QCoreApplication.translate("Dialog", u"\u0415\u0434. \u0438\u0437\u043c\u0438\u0440\u0435\u043d\u0438\u044f:", None))
+        self.ingredients.setText(QCoreApplication.translate("Dialog", u"\u0421\u043e\u0441\u0442\u0430\u0432:", None))
     # retranslateUi
 

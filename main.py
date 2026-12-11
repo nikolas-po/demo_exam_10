@@ -1,10 +1,19 @@
+from os import name
 import sys
 from itertools import product
 
 import PySide6
 from PySide6.QtGui import QStandardItem, QStandardItemModel
-from PySide6.QtWidgets import QApplication, QDialog, QMainWindow, QMessageBox, QWidget,QHeaderView
+from PySide6.QtWidgets import (
+    QApplication,
+    QDialog,
+    QHeaderView,
+    QMainWindow,
+    QMessageBox,
+    QWidget,
+)
 
+import main_window_ui
 from add_window_ui import Ui_Dialog as Ui_add_window
 from conncet import *
 from detail_window_ui import Ui_Dialog as Ui_detail_window
@@ -48,6 +57,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.load_table()
 
+        self.tovar_list.doubleClicked.connect(self.detail_load_window)
+
     def logout(self):
         self.close()
         self.loginWindow = LoginWindow()
@@ -66,6 +77,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def load_table(self):
         produccts = get_all_products()
         headers = [
+            "№",
             "Название",
             "Категория",
             "Производитель",
@@ -84,7 +96,51 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.tovar_list.setModel(model)
 
-        self.tovar_list.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.tovar_list.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+
+    def detail_load_window(self, index):
+
+        row = index.row()
+
+        id_index = self.tovar_list.model().index(row, 0)
+        product_id = self.tovar_list.model().data(id_index)
+
+        product_data = get_product_by_id(product_id)
+
+        if product_data:
+            self.detail_window = DetailWindow(product_data)
+            self.detail_window.show()
+
+
+class DetailWindow(QWidget, Ui_detail_window):
+    def __init__(self, product_data):
+        super().__init__()
+        self.setupUi(self)
+
+        (
+            self.product_id,
+            title,
+            id_category,
+            id_manufacturer,
+            ingredients,
+            unit,
+            price,
+            imgs,
+            count,
+        ) = product_data
+
+        self.setWindowTitle(f"{title}")
+        self.name.setText(f"{title}")
+        self.category.setText(f"{self.category.text()}{id_category}")
+        self.manufacture.setText(f"{self.manufacture.text()}{id_manufacturer}")
+        self.ingredients.setWordWrap(True)
+        self.ingredients.setText(f"{self.ingredients.text()}{ingredients}")
+        self.unit.setText(f"{self.unit.text()}{unit}")
+        self.price.setText(f"{self.price.text()}{price} руб.")
+        self.img.setText(f"{imgs}")
+        self.count.setText(f"{self.count.text()}{count}")
 
 
 class AddWindow(QDialog, Ui_add_window):
@@ -95,7 +151,9 @@ class AddWindow(QDialog, Ui_add_window):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    login_window = LoginWindow()
-    login_window.show()
+    main_window = MainWindow(user_role="2")
+    main_window.show()
+    # login_window = LoginWindow()
+    # login_window.show()
 
     sys.exit(app.exec())
