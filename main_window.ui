@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1038</width>
-    <height>714</height>
+    <height>830</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -22,10 +22,10 @@ font: 12pt &quot;Calibri&quot;;</string>
    <widget class="QTableView" name="tovar_list">
     <property name="geometry">
      <rect>
-      <x>0</x>
+      <x>10</x>
       <y>130</y>
-      <width>1031</width>
-      <height>581</height>
+      <width>1011</width>
+      <height>421</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -54,7 +54,7 @@ border-radius:5px;</string>
      <string>Выйти</string>
     </property>
    </widget>
-   <widget class="QWidget" name="">
+   <widget class="QWidget" name="layoutWidget">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -131,6 +131,91 @@ border-radius:5px;</string>
       </widget>
      </item>
     </layout>
+   </widget>
+   <widget class="QLabel" name="order_lb">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>560</y>
+      <width>91</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font-size:24px;</string>
+    </property>
+    <property name="text">
+     <string>Корзина</string>
+    </property>
+   </widget>
+   <widget class="QTableView" name="oreder_list">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>600</y>
+      <width>1011</width>
+      <height>192</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border:1px solid #000080;</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="del__order_btn">
+    <property name="geometry">
+     <rect>
+      <x>850</x>
+      <y>560</y>
+      <width>171</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:orange;
+font-size:15px;
+border:1px solid black;
+border-radius:5px;</string>
+    </property>
+    <property name="text">
+     <string>Удаить из корзины</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="buy_order_btn">
+    <property name="geometry">
+     <rect>
+      <x>610</x>
+      <y>560</y>
+      <width>211</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:orange;
+font-size:20px;
+border:1px solid black;
+border-radius:5px;</string>
+    </property>
+    <property name="text">
+     <string>Заказать</string>
+    </property>
    </widget>
   </widget>
  </widget>

@@ -66,7 +66,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def load_table(self):
         produccts = get_all_products()
         headers = [
-            "№",
             "Название",
             "Категория",
             "Производитель",

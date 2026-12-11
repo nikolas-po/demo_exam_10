@@ -32,7 +32,7 @@ def check_user(login,password):
 def get_all_products():
     conn = db_connect()
     with conn.cursor() as cursor :
-        cursor.execute("""select p.id,p.title,c.title,m.title,p.count,p.unit,p.price
+        cursor.execute("""select p.title,c.title,m.title,p.count,p.unit,p.price
         from product p
         join category c on p.id_category = c.id
         join manufacturer m  on p.id_manufacturer = m.id""")
