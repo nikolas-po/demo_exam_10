@@ -1,10 +1,29 @@
 import pymysql
 
 
-def db_connnect():
+def db_connect():
     return pymysql.connect(
         host='localhost',
         user='root',
         password='',
         database='demo_exam_10',
     )
+
+def add_role():
+    conn = db_connect()
+    with conn.cursor() as cursor:
+        cursor.execute("insert into role (title) values ('Пользователь')")
+
+    conn.commit()
+    conn.close()
+
+
+def check_user(login,password):
+    conn = db_connect()
+    with conn.cursor() as cursor :
+        cursor.execute("select * from user where name = %s and password = %s",(login,password))
+        user = cursor.fetchone()
+
+    conn.close()
+
+    return user
