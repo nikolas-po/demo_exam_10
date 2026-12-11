@@ -1,6 +1,6 @@
-from os import name
 import sys
 from itertools import product
+from os import name
 
 import PySide6
 from PySide6.QtGui import QStandardItem, QStandardItemModel
@@ -66,7 +66,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def open_add_window(self):
         self.add_window = AddWindow()
-        self.add_window.show()
+        if self.add_window.exec():
+            self.load_table()
 
     def check_admin(self, user_role):
         if user_role[-1] != 2:
@@ -148,12 +149,55 @@ class AddWindow(QDialog, Ui_add_window):
         super().__init__()
         self.setupUi(self)
 
+        self.load_combobox_data()
+
+        self.buttonBox.accepted.disconnect()
+        self.buttonBox.accepted.connect(self.save_new_product)
+
+    def save_new_product(self):
+
+        name = self.title_input.text().strip()
+
+        cat = self.category.currentData()
+
+        man = self.manufacture.currentData()
+
+        ingr = self.ingr_input.text().strip()
+
+        unit = self.unit_input.text().strip()
+
+        price = self.price_spinbox.value()
+
+        count = self.count_spinbox.value()
+
+        img = self.img_input.text().strip()
+
+        set_product(
+            name,
+            cat,
+            man,
+            ingr,
+            unit,
+            price,
+            img,
+            count,
+        )
+        self.accept()
+
+    def load_combobox_data(self):
+        cats = get_all_categorues()
+
+        for c_id,c_title in cats:
+            self.category.addItem(str(c_title),c_id)
+        mans = get_all_manufactures()
+
+        for m_id,m_title in mans:
+            self.manufacture.addItem(str(m_title),m_id)
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    main_window = MainWindow(user_role="2")
-    main_window.show()
-    # login_window = LoginWindow()
-    # login_window.show()
+
+    login_window = LoginWindow()
+    login_window.show()
 
     sys.exit(app.exec())

@@ -42,71 +42,76 @@ class Ui_Dialog(object):
         self.title_input.setGeometry(QRect(60, 60, 261, 26))
         self.title_input.setStyleSheet(u"border:1px solid black;\n"
 "border-radius:5px;")
-        self.ing_input = QLineEdit(Dialog)
-        self.ing_input.setObjectName(u"ing_input")
-        self.ing_input.setGeometry(QRect(360, 160, 261, 141))
-        self.ing_input.setStyleSheet(u"border:1px solid black;\n"
+        self.ingr_input = QLineEdit(Dialog)
+        self.ingr_input.setObjectName(u"ingr_input")
+        self.ingr_input.setGeometry(QRect(350, 180, 261, 121))
+        self.ingr_input.setStyleSheet(u"border:1px solid black;\n"
 "border-radius:5px;")
-        self.ing_input.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
-        self.img = QLabel(Dialog)
-        self.img.setObjectName(u"img")
-        self.img.setGeometry(QRect(60, 110, 261, 191))
-        self.img.setStyleSheet(u"border:1px solid black;")
-        self.img.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.widget = QWidget(Dialog)
-        self.widget.setObjectName(u"widget")
-        self.widget.setGeometry(QRect(350, 60, 261, 26))
-        self.comboboxs_lt = QHBoxLayout(self.widget)
+        self.ingr_input.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
+        self.layoutWidget = QWidget(Dialog)
+        self.layoutWidget.setObjectName(u"layoutWidget")
+        self.layoutWidget.setGeometry(QRect(350, 60, 261, 26))
+        self.comboboxs_lt = QHBoxLayout(self.layoutWidget)
         self.comboboxs_lt.setObjectName(u"comboboxs_lt")
         self.comboboxs_lt.setContentsMargins(0, 0, 0, 0)
-        self.category = QComboBox(self.widget)
+        self.category = QComboBox(self.layoutWidget)
         self.category.setObjectName(u"category")
         self.category.setStyleSheet(u"border:1px solid black;\n"
 "border-radius:5px;")
 
         self.comboboxs_lt.addWidget(self.category)
 
-        self.manufacture = QComboBox(self.widget)
+        self.manufacture = QComboBox(self.layoutWidget)
         self.manufacture.setObjectName(u"manufacture")
         self.manufacture.setStyleSheet(u"border:1px solid black;\n"
 "border-radius:5px;")
 
         self.comboboxs_lt.addWidget(self.manufacture)
 
-        self.widget1 = QWidget(Dialog)
-        self.widget1.setObjectName(u"widget1")
-        self.widget1.setGeometry(QRect(490, 110, 126, 31))
-        self.count_lt = QHBoxLayout(self.widget1)
+        self.layoutWidget1 = QWidget(Dialog)
+        self.layoutWidget1.setObjectName(u"layoutWidget1")
+        self.layoutWidget1.setGeometry(QRect(490, 100, 126, 31))
+        self.count_lt = QHBoxLayout(self.layoutWidget1)
         self.count_lt.setObjectName(u"count_lt")
         self.count_lt.setContentsMargins(0, 0, 0, 0)
-        self.count_lb = QLabel(self.widget1)
+        self.count_lb = QLabel(self.layoutWidget1)
         self.count_lb.setObjectName(u"count_lb")
 
         self.count_lt.addWidget(self.count_lb)
 
-        self.count_spinbox = QSpinBox(self.widget1)
+        self.count_spinbox = QSpinBox(self.layoutWidget1)
         self.count_spinbox.setObjectName(u"count_spinbox")
         self.count_spinbox.setStyleSheet(u"")
 
         self.count_lt.addWidget(self.count_spinbox)
 
-        self.widget2 = QWidget(Dialog)
-        self.widget2.setObjectName(u"widget2")
-        self.widget2.setGeometry(QRect(360, 110, 115, 31))
-        self.price_lt = QHBoxLayout(self.widget2)
+        self.layoutWidget2 = QWidget(Dialog)
+        self.layoutWidget2.setObjectName(u"layoutWidget2")
+        self.layoutWidget2.setGeometry(QRect(350, 100, 115, 31))
+        self.price_lt = QHBoxLayout(self.layoutWidget2)
         self.price_lt.setObjectName(u"price_lt")
         self.price_lt.setContentsMargins(0, 0, 0, 0)
-        self.price_lb = QLabel(self.widget2)
+        self.price_lb = QLabel(self.layoutWidget2)
         self.price_lb.setObjectName(u"price_lb")
 
         self.price_lt.addWidget(self.price_lb)
 
-        self.price_spinbox = QSpinBox(self.widget2)
+        self.price_spinbox = QSpinBox(self.layoutWidget2)
         self.price_spinbox.setObjectName(u"price_spinbox")
         self.price_spinbox.setStyleSheet(u"")
 
         self.price_lt.addWidget(self.price_spinbox)
 
+        self.img_input = QLineEdit(Dialog)
+        self.img_input.setObjectName(u"img_input")
+        self.img_input.setGeometry(QRect(60, 110, 261, 191))
+        self.img_input.setStyleSheet(u"border:1px solid black;")
+        self.img_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.unit_input = QLineEdit(Dialog)
+        self.unit_input.setObjectName(u"unit_input")
+        self.unit_input.setGeometry(QRect(350, 140, 201, 26))
+        self.unit_input.setStyleSheet(u"border:1px solid black;\n"
+"border-radius:5px;")
 
         self.retranslateUi(Dialog)
         self.buttonBox.accepted.connect(Dialog.accept)
@@ -118,11 +123,12 @@ class Ui_Dialog(object):
     def retranslateUi(self, Dialog):
         Dialog.setWindowTitle(QCoreApplication.translate("Dialog", u"add_window", None))
         self.title_input.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435", None))
-        self.ing_input.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u0421\u043e\u0441\u0442\u0430\u0432", None))
-        self.img.setText(QCoreApplication.translate("Dialog", u"\u0424\u043e\u0442\u043e", None))
+        self.ingr_input.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u0421\u043e\u0441\u0442\u0430\u0432", None))
         self.category.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f", None))
         self.manufacture.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u041f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c", None))
         self.count_lb.setText(QCoreApplication.translate("Dialog", u"\u041a\u043e\u043b-\u0432\u043e", None))
         self.price_lb.setText(QCoreApplication.translate("Dialog", u"\u0426\u0435\u043d\u0430", None))
+        self.img_input.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u0424\u043e\u0442\u043e", None))
+        self.unit_input.setPlaceholderText(QCoreApplication.translate("Dialog", u"\u0415\u0434\u0438\u043d\u0438\u0446\u0430 \u0438\u0437\u043c\u0438\u0440\u0435\u043d\u0438\u044f", None))
     # retranslateUi
 

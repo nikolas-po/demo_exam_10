@@ -58,13 +58,13 @@ border-radius:5px;</string>
     <string>Название</string>
    </property>
   </widget>
-  <widget class="QLineEdit" name="ing_input">
+  <widget class="QLineEdit" name="ingr_input">
    <property name="geometry">
     <rect>
-     <x>360</x>
-     <y>160</y>
+     <x>350</x>
+     <y>180</y>
      <width>261</width>
-     <height>141</height>
+     <height>121</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -78,26 +78,7 @@ border-radius:5px;</string>
     <string>Состав</string>
    </property>
   </widget>
-  <widget class="QLabel" name="img">
-   <property name="geometry">
-    <rect>
-     <x>60</x>
-     <y>110</y>
-     <width>261</width>
-     <height>191</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">border:1px solid black;</string>
-   </property>
-   <property name="text">
-    <string>Фото</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
-  </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>350</x>
@@ -131,11 +112,11 @@ border-radius:5px;</string>
     </item>
    </layout>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>490</x>
-     <y>110</y>
+     <y>100</y>
      <width>126</width>
      <height>31</height>
     </rect>
@@ -157,11 +138,11 @@ border-radius:5px;</string>
     </item>
    </layout>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
-     <x>360</x>
-     <y>110</y>
+     <x>350</x>
+     <y>100</y>
      <width>115</width>
      <height>31</height>
     </rect>
@@ -182,6 +163,42 @@ border-radius:5px;</string>
      </widget>
     </item>
    </layout>
+  </widget>
+  <widget class="QLineEdit" name="img_input">
+   <property name="geometry">
+    <rect>
+     <x>60</x>
+     <y>110</y>
+     <width>261</width>
+     <height>191</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border:1px solid black;</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignmentFlag::AlignCenter</set>
+   </property>
+   <property name="placeholderText">
+    <string>Фото</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="unit_input">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>140</y>
+     <width>201</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border:1px solid black;
+border-radius:5px;</string>
+   </property>
+   <property name="placeholderText">
+    <string>Единица измирения</string>
+   </property>
   </widget>
  </widget>
  <resources/>
